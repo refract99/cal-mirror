@@ -10,7 +10,7 @@ jobs:
   version:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: The tag, the program, the examples and the changelog name the same version
         run: |
           v="${GITHUB_REF_NAME#v}"
@@ -32,7 +32,7 @@ jobs:
     timeout-minutes: 45
     permissions: {contents: read, packages: write}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
       - run: |
           t="$IMAGE:${GITHUB_REF_NAME#v}-${{ matrix.arch }}"
@@ -45,7 +45,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions: {contents: write, packages: write}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
       - name: One image for both architectures
         run: |
