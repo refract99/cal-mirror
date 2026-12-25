@@ -79,7 +79,22 @@ async fn run(c: &Value) {
 async fn every_fixture_gives_its_expected_state() {
     let cases: Vec<Value> = serde_json::from_str(&std::fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/tests/fixtures/cases.json")).unwrap()).unwrap();
     assert!(cases.len() >= 30);
-    let all: Vec<_> = cases.into_iter().map(|c| (c["name"].to_string(), tokio::spawn(async move { run(&c).await }))).collect();
+    // A few at a time: each has its own pool, and Postgres allows 100 connections.
+    let gate = std::sync::Arc::new(tokio::sync::Semaphore::new(8));
+    let all: Vec<_> = cases
+        .into_iter()
+        .map(|c| {
+            let gate = gate.clone();
+            let name = c["name"].to_string();
+            (
+                name,
+                tokio::spawn(async move {
+                    let _turn = gate.acquire().await.unwrap();
+                    run(&c).await
+                }),
+            )
+        })
+        .collect();
     let mut bad = vec![];
     for (n, t) in all {
         if t.await.is_err() {
