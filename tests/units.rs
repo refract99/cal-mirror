@@ -168,7 +168,7 @@ fn a_start_day_keeps_exactly_the_later_occurrences() {
 
 fn start_day(seed: u64) {
     use rand::seq::IndexedRandom;
-    use rand::{rngs::StdRng, Rng, SeedableRng};
+    use rand::{rngs::StdRng, RngExt, SeedableRng};
     let z = cal_mirror::tz::default_tz();
     {
         let r = &mut StdRng::seed_from_u64(seed);

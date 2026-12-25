@@ -4,7 +4,7 @@ use crate::db::{self, now, Mail, Settings, Source};
 use crate::engine::Engine;
 use anyhow::Result;
 use futures::FutureExt;
-use rand::Rng;
+use rand::RngExt;
 use std::panic::AssertUnwindSafe;
 use std::sync::Arc;
 use std::time::{Duration, Instant};

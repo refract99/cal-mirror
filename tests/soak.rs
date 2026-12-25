@@ -5,7 +5,7 @@ use cal_mirror::ics::Cal;
 use common::*;
 use rand::rngs::StdRng;
 use rand::seq::{IndexedMutRandom, IndexedRandom};
-use rand::{Rng, SeedableRng};
+use rand::{RngExt, SeedableRng};
 use serde_json::json;
 
 fn env(k: &str, d: u64) -> u64 {
