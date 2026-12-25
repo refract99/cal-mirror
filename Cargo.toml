@@ -17,7 +17,7 @@ argon2 = { version = "0.6", features = ["password-hash", "getrandom"] }
 askama = "0.16"
 async-trait = "0.1"
 axum = "0.8"
-base64 = "0.22"
+base64 = "0.23"
 chrono = { version = "0.4", features = ["serde"] }
 chrono-tz = "0.10"
 digest_auth = "0.4"
