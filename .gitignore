@@ -1,0 +1,11 @@
+/target
+/data
+*.db
+*.db-*
+/secrets
+node_modules/
+test-results/
+/.cargo
+*.code-workspace
+/compose/data
+/compose/secrets

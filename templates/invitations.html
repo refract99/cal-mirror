@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Invitations{% endblock %}
+{% block main %}
+<header class="head">
+<div>
+<h1>Invitations</h1>
+<div class="sub">Filed by your agents through the API. Answer on any calendar app; cal-mirror sends the reply.</div>
+</div>
+</header>
+{% if !p.flash.is_empty() %}<div class="msg {% if p.bad %}err{% else %}ok{% endif %}" role="status">{% if p.bad %}✕{% else %}●{% endif %} {{ p.flash }}</div>{% endif %}
+<section class="card">
+<div class="bar"><h2>Awaiting your reply</h2><span class="chip idle">{{ awaiting.len() }} unanswered</span></div>
+<div class="scroll">
+<table class="t" style="min-width:760px">
+<thead><tr>
+<th scope="col" style="width:12%">Filed</th><th scope="col" style="width:20%">Event</th><th scope="col" style="width:17%">When</th><th scope="col" style="width:27%">Invited address</th><th scope="col" style="width:12%">Category</th><th scope="col" style="width:12%">Filed by</th>
+</tr></thead>
+<tbody>
+{% for i in awaiting %}<tr><td class="mono">{{ i.filed }}</td><th scope="row">{{ i.event }}</th><td>{{ i.when }}</td><td class="mono">{{ i.address }}</td><td>{{ i.category }}</td><td class="mono">{{ i.agent }}</td></tr>
+{% else %}<tr><td class="none" colspan="6">Nothing waiting for an answer</td></tr>
+{% endfor %}</tbody>
+</table>
+</div>
+</section>
+<section class="card">
+<div class="bar"><h2>Proposed by agents</h2><div class="note">From messages with no calendar attachment</div></div>
+{% for x in proposals %}<div class="prop">
+<div><b>{{ x.title }} · {{ x.when }}</b><span>“{{ x.quote }}” · sent to {{ x.identity }} · proposed by {{ x.agent }}</span></div>
+<div class="row">
+<form method="post" action="/proposals/{{ x.id }}/add"><input type="hidden" name="csrf" value="{{ p.csrf }}"><button class="btn small main" type="submit">Add to calendar</button></form>
+<button class="btn small" type="button" hx-get="/proposals/{{ x.id }}/edit" hx-target="#dialog">Edit</button>
+<form method="post" action="/proposals/{{ x.id }}/dismiss"><input type="hidden" name="csrf" value="{{ p.csrf }}"><button class="btn small" type="submit">Dismiss</button></form>
+</div>
+</div>
+{% else %}<div class="empty">Nothing proposed</div>
+{% endfor %}
+</section>
+<section class="card">
+<div class="bar"><h2>Replies sent</h2><div class="note">Last 7 days</div></div>
+<div class="scroll">
+<table class="t" style="min-width:760px">
+<thead><tr>
+<th scope="col" style="width:12%">Sent</th><th scope="col" style="width:20%">Event</th><th scope="col" style="width:13%">Your answer</th><th scope="col" style="width:27%">Sent from</th><th scope="col" style="width:14%">Answered on</th><th scope="col" style="width:14%">Delivery</th>
+</tr></thead>
+<tbody>
+{% for r in replies %}<tr><td class="mono">{{ r.sent }}</td><th scope="row">{{ r.event }}</th><td>{{ r.answer }}</td><td class="mono">{{ r.from }}</td><td>{{ r.app }}</td><td><span class="chip {{ r.chip.0 }}"{% if !r.error.is_empty() %} title="{{ r.error }}"{% endif %}>{{ r.chip.1 }}</span></td></tr>
+{% else %}<tr><td class="none" colspan="6">No replies in the last 7 days</td></tr>
+{% endfor %}</tbody>
+</table>
+</div>
+</section>
+{% endblock %}

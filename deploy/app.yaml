@@ -1,0 +1,75 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: cal-mirror-data
+spec:
+  accessModes: [ReadWriteOnce]
+  resources:
+    requests:
+      storage: 1Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cal-mirror
+  labels: {app: cal-mirror}
+spec:
+  # Exactly one: the reconciler relies on being alone.
+  replicas: 1
+  strategy: {type: Recreate}
+  selector:
+    matchLabels: {app: cal-mirror}
+  template:
+    metadata:
+      labels: {app: cal-mirror}
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "8080"
+    spec:
+      serviceAccountName: cal-mirror
+      terminationGracePeriodSeconds: 30
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65532
+        runAsGroup: 65532
+        fsGroup: 65532
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: cal-mirror
+          image: cal-mirror
+          args: [/config/cal-mirror.yaml]
+          ports:
+            - {name: http, containerPort: 8080}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+          resources:
+            requests: {cpu: 25m, memory: 64Mi}
+            limits: {cpu: 250m, memory: 256Mi}
+          startupProbe:
+            httpGet: {path: /healthz, port: http}
+            periodSeconds: 2
+            failureThreshold: 30
+          readinessProbe:
+            httpGet: {path: /readyz, port: http}
+          livenessProbe:
+            httpGet: {path: /healthz, port: http}
+            periodSeconds: 20
+          volumeMounts:
+            - {name: data, mountPath: /data}
+            - {name: config, mountPath: /config, readOnly: true}
+      volumes:
+        - name: data
+          persistentVolumeClaim: {claimName: cal-mirror-data}
+        - name: config
+          configMap: {name: cal-mirror-config}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: cal-mirror
+spec:
+  selector: {app: cal-mirror}
+  ports:
+    - {name: http, port: 80, targetPort: http}

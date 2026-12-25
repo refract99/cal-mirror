@@ -1,0 +1,26 @@
+# The service reads the secrets of its own namespace, and writes back sign-ins (refresh tokens).
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: cal-mirror
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: cal-mirror-secrets
+rules:
+  - apiGroups: [""]
+    resources: [secrets]
+    verbs: [get, patch]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: cal-mirror-secrets
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: cal-mirror-secrets
+subjects:
+  - kind: ServiceAccount
+    name: cal-mirror

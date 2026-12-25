@@ -1,0 +1,54 @@
+{% match d %}
+{% when Dialog::Remove with { id, name, copies, holds } %}
+<form class="pad" method="post" action="/sources/{{ id }}/remove"><input type="hidden" name="csrf" value="{{ csrf }}">
+<h2>Remove {{ name }}?</h2>
+<p>This deletes {{ copies }} cop{% if *copies == 1 %}y{% else %}ies{% endif %} from the hub and {{ holds }} hold{% if *holds != 1 %}s{% endif %} from {{ name }}. The customer's own events are not touched.</p>
+<div class="row"><button class="btn risk" type="submit">Remove source</button><button class="btn" type="button" data-close>Cancel</button></div>
+</form>
+{% when Dialog::Rule with { id, kind, pattern, category } %}
+<form class="pad" method="post" action="/rules{% if !id.is_empty() %}/{{ id }}{% endif %}"><input type="hidden" name="csrf" value="{{ csrf }}">
+<h2>{% if id.is_empty() %}Add rule{% else %}Edit rule{% endif %}</h2>
+{% if kind == "fallback" %}<p>Applies to anything no other rule matches.</p><input type="hidden" name="kind" value="fallback"><input type="hidden" name="pattern" value="">
+{% else %}<label class="f">When<select name="kind"><option value="created_by"{% if kind == "created_by" %} selected{% endif %}>Created by</option><option value="organizer_domain"{% if kind == "organizer_domain" %} selected{% endif %}>Organizer domain</option><option value="invited_address"{% if kind == "invited_address" %} selected{% endif %}>Invited address</option></select></label>
+<label class="f">Matches<input type="text" name="pattern" value="{{ pattern }}" maxlength="200" required placeholder="Boardy, example.com or an address"></label>{% endif %}
+<label class="f">Category<input type="text" name="category" value="{{ category }}" maxlength="80" required></label>
+<div class="row"><button class="btn main" type="submit">{% if id.is_empty() %}Add rule{% else %}Save rule{% endif %}</button><button class="btn" type="button" data-close>Cancel</button></div>
+</form>
+{% when Dialog::RuleMenu with { id, title, fallback, first, last } %}
+<div class="pad"><h2>{{ title }}</h2>
+{% if !*fallback %}<div class="row"><form method="post" action="/rules/{{ id }}/up"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="btn" type="submit"{% if *first %} disabled{% endif %}>Move up</button></form>
+<form method="post" action="/rules/{{ id }}/down"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="btn" type="submit"{% if *last %} disabled{% endif %}>Move down</button></form></div>{% endif %}
+<div class="row"><button class="btn" type="button" hx-get="/rules/{{ id }}/edit" hx-target="#dialog">Edit</button>
+{% if !*fallback %}<form method="post" action="/rules/{{ id }}/delete"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="btn risk" type="submit">Delete</button></form>{% endif %}
+<button class="btn" type="button" data-close>Close</button></div></div>
+{% when Dialog::NewToken with { error } %}
+<form class="pad" hx-post="/tokens" hx-target="#dialog">
+<h2>New token</h2>
+{% if !error.is_empty() %}<div class="msg err" role="alert">✕ {{ error }}</div>{% endif %}
+<label class="f">Agent name<input type="text" name="agent" maxlength="60" required autocomplete="off"></label>
+<fieldset><legend>May</legend>
+{% for s in SCOPES %}<label class="opt"><input type="checkbox" name="{{ s.0 }}" value="1"><span>{{ s.1 }}</span></label>
+{% endfor %}</fieldset>
+<div class="row"><button class="btn main" type="submit">Create token</button><button class="btn" type="button" data-close>Cancel</button></div>
+</form>
+{% when Dialog::Token with { agent, token } %}
+<div class="pad"><h2>Token for {{ agent }}</h2>
+<p>Copy it now. It is not shown again.</p>
+<div class="token mono" id="token">{{ token }}</div>
+<div class="row"><button class="btn main" type="button" data-copy="token">Copy token</button><a class="btn" href="/rules">Done</a></div></div>
+{% when Dialog::TokenMenu with { id, agent } %}
+<form class="pad" method="post" action="/tokens/{{ id }}/revoke"><input type="hidden" name="csrf" value="{{ csrf }}">
+<h2>{{ agent }}</h2>
+<p>After revoking, calls with this token are refused at once. This cannot be undone.</p>
+<div class="row"><button class="btn risk" type="submit">Revoke token</button><button class="btn" type="button" data-close>Close</button></div>
+</form>
+{% when Dialog::Proposal with { id, title, date, start, end, error } %}
+<form class="pad" hx-post="/proposals/{{ id }}/edit" hx-target="#dialog">
+<h2>Edit proposal</h2>
+{% if !error.is_empty() %}<div class="msg err" role="alert">✕ {{ error }}</div>{% endif %}
+<label class="f">Title<input type="text" name="title" value="{{ title }}" maxlength="200" required></label>
+<label class="f">Date<input type="date" name="date" value="{{ date }}" required></label>
+<div class="two"><label class="f">Start<input type="time" name="start" value="{{ start }}" required></label><label class="f">End<input type="time" name="end" value="{{ end }}" required></label></div>
+<div class="row"><button class="btn main" type="submit">Add to calendar</button><button class="btn" type="button" data-close>Cancel</button></div>
+</form>
+{% endmatch %}

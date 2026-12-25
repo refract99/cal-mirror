@@ -1,0 +1,1028 @@
+[
+ {
+  "name": "google_single",
+  "steps": [
+   [
+    "google_single",
+    "created"
+   ]
+  ],
+  "slots": [
+   [
+    1925578800,
+    1925582400
+   ]
+  ],
+  "status": "needs-action",
+  "state": "awaiting",
+  "title": "Q1 planning"
+ },
+ {
+  "name": "outlook_single",
+  "steps": [
+   [
+    "outlook_single",
+    "created"
+   ]
+  ],
+  "slots": [
+   [
+    1925578800,
+    1925582400
+   ]
+  ],
+  "status": "needs-action",
+  "state": "awaiting",
+  "title": "Vendor review"
+ },
+ {
+  "name": "apple_single",
+  "steps": [
+   [
+    "apple_single",
+    "created"
+   ]
+  ],
+  "slots": [
+   [
+    1925578800,
+    1925582400
+   ]
+  ],
+  "status": "needs-action",
+  "state": "awaiting",
+  "title": "Lunch"
+ },
+ {
+  "name": "duration",
+  "steps": [
+   [
+    "duration",
+    "created"
+   ]
+  ],
+  "slots": [
+   [
+    1925578800,
+    1925584200
+   ]
+  ],
+  "status": "needs-action",
+  "state": "awaiting",
+  "title": null
+ },
+ {
+  "name": "folded_unicode",
+  "steps": [
+   [
+    "folded_unicode",
+    "created"
+   ]
+  ],
+  "slots": [
+   [
+    1925578800,
+    1925582400
+   ]
+  ],
+  "status": "needs-action",
+  "state": "awaiting",
+  "title": "Überprüfung der Quartalszahlen mit dem gesamten Team — Zürich 🏔"
+ },
+ {
+  "name": "lf_only",
+  "steps": [
+   [
+    "lf_only",
+    "created"
+   ]
+  ],
+  "slots": [
+   [
+    1925578800,
+    1925582400
+   ]
+  ],
+  "status": "needs-action",
+  "state": "awaiting",
+  "title": null
+ },
+ {
+  "name": "not_named",
+  "steps": [
+   [
+    "not_named",
+    "created"
+   ]
+  ],
+  "slots": [
+   [
+    1925578800,
+    1925582400
+   ]
+  ],
+  "status": "needs-action",
+  "state": "awaiting",
+  "title": null
+ },
+ {
+  "name": "status_ignored",
+  "steps": [
+   [
+    "status_ignored",
+    "created"
+   ]
+  ],
+  "slots": [
+   [
+    1925578800,
+    1925582400
+   ]
+  ],
+  "status": "needs-action",
+  "state": "awaiting",
+  "title": null
+ },
+ {
+  "name": "all_day",
+  "steps": [
+   [
+    "all_day",
+    "created"
+   ]
+  ],
+  "slots": [
+   [
+    1925769600,
+    1925942400
+   ]
+  ],
+  "status": "needs-action",
+  "state": "awaiting",
+  "title": null,
+  "all_day": true
+ },
+ {
+  "name": "all_day_no_end",
+  "steps": [
+   [
+    "all_day_no_end",
+    "created"
+   ]
+  ],
+  "slots": [
+   [
+    1925769600,
+    1925856000
+   ]
+  ],
+  "status": "needs-action",
+  "state": "awaiting",
+  "title": null,
+  "all_day": true
+ },
+ {
+  "name": "all_day_series",
+  "steps": [
+   [
+    "all_day_series",
+    "created"
+   ]
+  ],
+  "slots": [
+   [
+    1925769600,
+    1925856000
+   ],
+   [
+    1926374400,
+    1926460800
+   ],
+   [
+    1926979200,
+    1927065600
+   ]
+  ],
+  "status": "needs-action",
+  "state": "awaiting",
+  "title": null,
+  "all_day": true
+ },
+ {
+  "name": "embedded_zone",
+  "steps": [
+   [
+    "embedded_zone",
+    "created"
+   ]
+  ],
+  "slots": [
+   [
+    1941213600,
+    1941217200
+   ]
+  ],
+  "status": "needs-action",
+  "state": "awaiting",
+  "title": null
+ },
+ {
+  "name": "quoted_zone",
+  "steps": [
+   [
+    "quoted_zone",
+    "created"
+   ]
+  ],
+  "slots": [
+   [
+    1941192000,
+    1941195600
+   ]
+  ],
+  "status": "needs-action",
+  "state": "awaiting",
+  "title": null
+ },
+ {
+  "name": "half_hour_zone",
+  "steps": [
+   [
+    "half_hour_zone",
+    "created"
+   ]
+  ],
+  "slots": [
+   [
+    1925557200,
+    1925560800
+   ]
+  ],
+  "status": "needs-action",
+  "state": "awaiting",
+  "title": null
+ },
+ {
+  "name": "floating",
+  "steps": [
+   [
+    "floating",
+    "created"
+   ]
+  ],
+  "slots": [
+   [
+    1925578800,
+    1925582400
+   ]
+  ],
+  "status": "needs-action",
+  "state": "awaiting",
+  "title": null
+ },
+ {
+  "name": "daily",
+  "steps": [
+   [
+    "daily",
+    "created"
+   ]
+  ],
+  "slots": [
+   [
+    1930572000,
+    1930572900
+   ],
+   [
+    1930658400,
+    1930659300
+   ],
+   [
+    1930744800,
+    1930745700
+   ],
+   [
+    1930827600,
+    1930828500
+   ],
+   [
+    1930914000,
+    1930914900
+   ],
+   [
+    1931000400,
+    1931001300
+   ]
+  ],
+  "status": "needs-action",
+  "state": "awaiting",
+  "title": null
+ },
+ {
+  "name": "weekdays_until",
+  "steps": [
+   [
+    "weekdays_until",
+    "created"
+   ]
+  ],
+  "slots": [
+   [
+    1925476200,
+    1925478000
+   ],
+   [
+    1925649000,
+    1925650800
+   ],
+   [
+    1925821800,
+    1925823600
+   ],
+   [
+    1926081000,
+    1926082800
+   ],
+   [
+    1926253800,
+    1926255600
+   ]
+  ],
+  "status": "needs-action",
+  "state": "awaiting",
+  "title": null
+ },
+ {
+  "name": "monthly_weekday",
+  "steps": [
+   [
+    "monthly_weekday",
+    "created"
+   ]
+  ],
+  "slots": [
+   [
+    1926169200,
+    1926172800
+   ],
+   [
+    1928588400,
+    1928592000
+   ],
+   [
+    1931004000,
+    1931007600
+   ],
+   [
+    1933423200,
+    1933426800
+   ]
+  ],
+  "status": "needs-action",
+  "state": "awaiting",
+  "title": null
+ },
+ {
+  "name": "monthly_last_friday",
+  "steps": [
+   [
+    "monthly_last_friday",
+    "created"
+   ]
+  ],
+  "slots": [
+   [
+    1927659600,
+    1927663200
+   ],
+   [
+    1930078800,
+    1930082400
+   ],
+   [
+    1932494400,
+    1932498000
+   ]
+  ],
+  "status": "needs-action",
+  "state": "awaiting",
+  "title": null
+ },
+ {
+  "name": "weekly",
+  "steps": [
+   [
+    "weekly",
+    "created"
+   ]
+  ],
+  "slots": [
+   [
+    1925476200,
+    1925479800
+   ],
+   [
+    1926081000,
+    1926084600
+   ],
+   [
+    1926685800,
+    1926689400
+   ],
+   [
+    1927290600,
+    1927294200
+   ]
+  ],
+  "status": "needs-action",
+  "state": "awaiting",
+  "title": "Weekly sync"
+ },
+ {
+  "name": "weekly_endless",
+  "steps": [
+   [
+    "weekly_endless",
+    "created"
+   ]
+  ],
+  "slots": [
+   [
+    1925476200,
+    1925479800
+   ],
+   [
+    1926081000,
+    1926084600
+   ],
+   [
+    1926685800,
+    1926689400
+   ],
+   [
+    1927290600,
+    1927294200
+   ]
+  ],
+  "status": "needs-action",
+  "state": "awaiting",
+  "title": null,
+  "prefix": true
+ },
+ {
+  "name": "exdate",
+  "steps": [
+   [
+    "exdate",
+    "created"
+   ]
+  ],
+  "slots": [
+   [
+    1925476200,
+    1925479800
+   ],
+   [
+    1926685800,
+    1926689400
+   ]
+  ],
+  "status": "needs-action",
+  "state": "awaiting",
+  "title": null
+ },
+ {
+  "name": "rdate",
+  "steps": [
+   [
+    "rdate",
+    "created"
+   ]
+  ],
+  "slots": [
+   [
+    1925476200,
+    1925479800
+   ],
+   [
+    1926081000,
+    1926084600
+   ],
+   [
+    1926340200,
+    1926343800
+   ]
+  ],
+  "status": "needs-action",
+  "state": "awaiting",
+  "title": null
+ },
+ {
+  "name": "series_moved_inside",
+  "steps": [
+   [
+    "series_moved_inside",
+    "created"
+   ]
+  ],
+  "slots": [
+   [
+    1925476200,
+    1925479800
+   ],
+   [
+    1926187200,
+    1926190800
+   ],
+   [
+    1926685800,
+    1926689400
+   ],
+   [
+    1927290600,
+    1927294200
+   ]
+  ],
+  "status": "needs-action",
+  "state": "awaiting",
+  "title": null
+ },
+ {
+  "name": "occurrence_moved",
+  "steps": [
+   [
+    "weekly",
+    "created"
+   ],
+   [
+    "occurrence_moved",
+    "updated"
+   ]
+  ],
+  "slots": [
+   [
+    1925476200,
+    1925479800
+   ],
+   [
+    1926187200,
+    1926190800
+   ],
+   [
+    1926685800,
+    1926689400
+   ],
+   [
+    1927290600,
+    1927294200
+   ]
+  ],
+  "status": "needs-action",
+  "state": "awaiting",
+  "title": null
+ },
+ {
+  "name": "outlook_occurrence_moved",
+  "steps": [
+   [
+    "outlook_series",
+    "created"
+   ],
+   [
+    "outlook_occurrence_moved",
+    "updated"
+   ]
+  ],
+  "slots": [
+   [
+    1925476200,
+    1925479800
+   ],
+   [
+    1926187200,
+    1926190800
+   ],
+   [
+    1926685800,
+    1926689400
+   ],
+   [
+    1927290600,
+    1927294200
+   ]
+  ],
+  "status": "needs-action",
+  "state": "awaiting",
+  "title": null
+ },
+ {
+  "name": "occurrence_only",
+  "steps": [
+   [
+    "occurrence_only",
+    "created"
+   ]
+  ],
+  "slots": [
+   [
+    1926187200,
+    1926190800
+   ]
+  ],
+  "status": "needs-action",
+  "state": "awaiting",
+  "title": null
+ },
+ {
+  "name": "occurrence_cancelled",
+  "steps": [
+   [
+    "weekly",
+    "created"
+   ],
+   [
+    "occurrence_cancelled",
+    "cancelled"
+   ]
+  ],
+  "slots": [
+   [
+    1925476200,
+    1925479800
+   ],
+   [
+    1926081000,
+    1926084600
+   ],
+   [
+    1927290600,
+    1927294200
+   ]
+  ],
+  "status": "needs-action",
+  "state": "awaiting",
+  "title": null
+ },
+ {
+  "name": "occurrence_cancelled_utc",
+  "steps": [
+   [
+    "weekly",
+    "created"
+   ],
+   [
+    "occurrence_cancelled_utc",
+    "cancelled"
+   ]
+  ],
+  "slots": [
+   [
+    1925476200,
+    1925479800
+   ],
+   [
+    1926081000,
+    1926084600
+   ],
+   [
+    1927290600,
+    1927294200
+   ]
+  ],
+  "status": "needs-action",
+  "state": "awaiting",
+  "title": null
+ },
+ {
+  "name": "moved_then_cancelled",
+  "steps": [
+   [
+    "weekly",
+    "created"
+   ],
+   [
+    "occurrence_moved",
+    "updated"
+   ],
+   [
+    "occurrence_cancelled",
+    "cancelled"
+   ]
+  ],
+  "slots": [
+   [
+    1925476200,
+    1925479800
+   ],
+   [
+    1926187200,
+    1926190800
+   ],
+   [
+    1927290600,
+    1927294200
+   ]
+  ],
+  "status": "needs-action",
+  "state": "awaiting",
+  "title": null
+ },
+ {
+  "name": "series_updated",
+  "steps": [
+   [
+    "weekly",
+    "created"
+   ],
+   [
+    "occurrence_moved",
+    "updated"
+   ],
+   [
+    "series_updated",
+    "updated"
+   ]
+  ],
+  "slots": [
+   [
+    1925483400,
+    1925487000
+   ],
+   [
+    1926088200,
+    1926091800
+   ],
+   [
+    1926693000,
+    1926696600
+   ],
+   [
+    1927297800,
+    1927301400
+   ]
+  ],
+  "status": "needs-action",
+  "state": "awaiting",
+  "title": null
+ },
+ {
+  "name": "series_cancelled",
+  "steps": [
+   [
+    "weekly",
+    "created"
+   ],
+   [
+    "series_cancelled",
+    "cancelled"
+   ]
+  ],
+  "slots": null,
+  "status": "needs-action",
+  "state": "awaiting",
+  "title": null
+ },
+ {
+  "name": "update_time",
+  "steps": [
+   [
+    "google_single",
+    "created"
+   ],
+   [
+    "update_time",
+    "updated"
+   ]
+  ],
+  "slots": [
+   [
+    1925665200,
+    1925668800
+   ]
+  ],
+  "status": "needs-action",
+  "state": "awaiting",
+  "title": null
+ },
+ {
+  "name": "update_time_after_answer",
+  "steps": [
+   [
+    "google_single",
+    "created"
+   ],
+   "ACCEPTED",
+   [
+    "update_time",
+    "updated"
+   ]
+  ],
+  "slots": [
+   [
+    1925665200,
+    1925668800
+   ]
+  ],
+  "status": "needs-action",
+  "state": "awaiting",
+  "title": null
+ },
+ {
+  "name": "update_text_keeps_answer",
+  "steps": [
+   [
+    "google_single",
+    "created"
+   ],
+   "ACCEPTED",
+   [
+    "update_text",
+    "updated"
+   ]
+  ],
+  "slots": [
+   [
+    1925578800,
+    1925582400
+   ]
+  ],
+  "status": "accepted",
+  "state": "answered",
+  "title": "Q1 planning (final)"
+ },
+ {
+  "name": "old_after_new",
+  "steps": [
+   [
+    "update_time",
+    "created"
+   ],
+   [
+    "google_single",
+    "ignored"
+   ]
+  ],
+  "slots": [
+   [
+    1925665200,
+    1925668800
+   ]
+  ],
+  "status": "needs-action",
+  "state": "awaiting",
+  "title": null
+ },
+ {
+  "name": "cancel",
+  "steps": [
+   [
+    "google_single",
+    "created"
+   ],
+   [
+    "cancel",
+    "cancelled"
+   ]
+  ],
+  "slots": null,
+  "status": "needs-action",
+  "state": "awaiting",
+  "title": null
+ },
+ {
+  "name": "cancel_unknown",
+  "steps": [
+   [
+    "cancel",
+    "ignored"
+   ]
+  ],
+  "slots": null,
+  "status": "needs-action",
+  "state": "awaiting",
+  "title": null
+ },
+ {
+  "name": "request_after_cancel",
+  "steps": [
+   [
+    "google_single",
+    "created"
+   ],
+   [
+    "cancel",
+    "cancelled"
+   ],
+   [
+    "google_single_again",
+    "ignored"
+   ]
+  ],
+  "slots": null,
+  "status": "needs-action",
+  "state": "awaiting",
+  "title": null
+ },
+ {
+  "name": "cancel_older_than_update",
+  "steps": [
+   [
+    "update_time",
+    "created"
+   ],
+   [
+    "cancel_old",
+    "ignored"
+   ]
+  ],
+  "slots": [
+   [
+    1925665200,
+    1925668800
+   ]
+  ],
+  "status": "needs-action",
+  "state": "awaiting",
+  "title": null
+ },
+ {
+  "name": "invited_again_after_cancel",
+  "steps": [
+   [
+    "google_single",
+    "created"
+   ],
+   [
+    "cancel",
+    "cancelled"
+   ],
+   [
+    "reinvite",
+    "created"
+   ]
+  ],
+  "slots": [
+   [
+    1925751600,
+    1925755200
+   ]
+  ],
+  "status": "needs-action",
+  "state": "awaiting",
+  "title": null
+ },
+ {
+  "name": "declined_series",
+  "steps": [
+   [
+    "weekly",
+    "created"
+   ],
+   "DECLINED"
+  ],
+  "slots": [
+   [
+    1925476200,
+    1925479800
+   ],
+   [
+    1926081000,
+    1926084600
+   ],
+   [
+    1926685800,
+    1926689400
+   ],
+   [
+    1927290600,
+    1927294200
+   ]
+  ],
+  "status": "declined",
+  "state": "answered",
+  "title": null,
+  "held": false
+ },
+ {
+  "name": "guest_reply",
+  "steps": [
+   {
+    "hub": "mine"
+   },
+   [
+    "guest_reply",
+    "reply_recorded"
+   ]
+  ],
+  "slots": [
+   [
+    1925578800,
+    1925582400
+   ]
+  ],
+  "status": null,
+  "state": null,
+  "title": null,
+  "guest": "accepted"
+ }
+]

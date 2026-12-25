@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}Rules and access{% endblock %}
+{% block main %}
+<header class="head">
+<div>
+<h1>Rules and access</h1>
+<div class="sub">How events are labelled, what reaches Google, and which agents may call the API.</div>
+</div>
+<button class="btn main" type="submit" form="settings">Save changes</button>
+</header>
+{% if !p.flash.is_empty() %}<div class="msg {% if p.bad %}err{% else %}ok{% endif %}" role="{% if p.bad %}alert{% else %}status{% endif %}">{% if p.bad %}✕{% else %}●{% endif %} {{ p.flash }}</div>{% endif %}
+<div class="cols">
+<div class="wide stack">
+<section class="card">
+<div class="bar tight"><h2>Category rules</h2><button class="btn small" type="button" hx-get="/rules/new" hx-target="#dialog">Add rule</button></div>
+<div class="scroll">
+<table class="t" style="min-width:560px">
+<thead><tr><th scope="col" style="width:8%">Order</th><th scope="col" style="width:27%">When</th><th scope="col" style="width:40%">Matches</th><th scope="col" style="width:25%" colspan="2">Category</th></tr></thead>
+<tbody>
+{% for r in rules %}<tr><td class="mono">{{ r.n }}</td><th scope="row" class="nw">{{ r.when }}</th><td{% if r.mono %} class="mono"{% endif %}>{{ r.pattern }}</td><td>{{ r.category }}</td><td class="act"><button class="dots" type="button" aria-label="Actions for rule {{ r.n }}" hx-get="/rules/{{ r.id }}/menu" hx-target="#dialog">⋯</button></td></tr>
+{% endfor %}</tbody>
+</table>
+</div>
+</section>
+<section class="card">
+<div class="bar tight"><h2>Agent access</h2><button class="btn small" type="button" hx-get="/tokens/new" hx-target="#dialog">New token</button></div>
+<div class="scroll">
+<table class="t" style="min-width:560px">
+<thead><tr><th scope="col" style="width:24%">Agent</th><th scope="col" style="width:22%">Token</th><th scope="col" style="width:34%">May</th><th scope="col" style="width:20%" colspan="2">Last call</th></tr></thead>
+<tbody>
+{% for t in tokens %}<tr><th scope="row">{{ t.agent }}</th><td class="mono">cm_…{{ t.suffix }}</td><td>{{ t.may }}</td><td class="mono nw">{{ t.last }}</td><td class="act"><button class="dots" type="button" aria-label="Actions for {{ t.agent }}" hx-get="/tokens/{{ t.id }}/menu" hx-target="#dialog">⋯</button></td></tr>
+{% else %}<tr><td class="none" colspan="5">No agent has access yet</td></tr>
+{% endfor %}</tbody>
+</table>
+</div>
+</section>
+</div>
+<form class="slim stack" method="post" action="/settings" id="settings">
+<input type="hidden" name="csrf" value="{{ p.csrf }}">
+<section class="card pad">
+<h2>Holds on Google</h2>
+<div class="two">
+<label class="f">Hold title<input type="text" name="hold_title" value="{{ s.hold_title }}" maxlength="80" required></label>
+<label class="f">Mirror ahead<select name="mirror_months"><option value="0"{% if s.mirror_months == 0 %} selected{% endif %}>All future events</option><option value="6"{% if s.mirror_months == 6 %} selected{% endif %}>6 months</option><option value="3"{% if s.mirror_months == 3 %} selected{% endif %}>3 months</option></select></label>
+</div>
+<label class="opt"><input type="checkbox" name="unanswered_block" value="1"{% if s.unanswered_block %} checked{% endif %}><span>Unanswered invitations block time</span></label>
+<label class="opt"><input type="checkbox" name="all_day_block" value="1"{% if s.all_day_block %} checked{% endif %}><span>All-day events block time<small>Events marked free never do</small></span></label>
+<label class="opt"><input type="checkbox" name="put_back_holds" value="1"{% if s.put_back_holds %} checked{% endif %}><span>Put back holds edited or deleted on Google</span></label>
+<label class="opt"><input type="checkbox" name="revert_bookings" value="1"{% if s.revert_bookings %} checked{% endif %}><span>Revert my edits to Boardy and cal.com bookings<small>Google owns those events</small></span></label>
+</section>
+<section class="card pad">
+<h2>Replies and invitations</h2>
+<label class="f">Send through<input type="text" name="smtp" value="{{ s.smtp }}" placeholder="mail.example.com:465" autocomplete="off" spellcheck="false"></label>
+<label class="opt"><input type="checkbox" name="reply_from_invited" value="1"{% if s.reply_from_invited %} checked{% endif %}><span>Reply from the address that was invited</span></label>
+<label class="opt"><input type="checkbox" name="organise" value="1"{% if s.organise %} checked{% endif %}><span>Send invitations for meetings I organise</span></label>
+</section>
+<section class="card pad">
+<h2>Alerts</h2>
+<div class="two">
+<label class="f">Source fails for<input type="text" name="fail_polls" value="{{ s.fail_polls }} poll{% if s.fail_polls != 1 %}s{% endif %}" required></label>
+<label class="f">No invitation filed in<input type="text" name="quiet_days" value="{{ s.quiet_days }} day{% if s.quiet_days != 1 %}s{% endif %}" required></label>
+</div>
+<label class="f">Notify<input type="email" name="notify" value="{{ s.notify }}"></label>
+<label class="f">Nightly comparison at<input type="text" name="nightly" value="{{ s.nightly }}" pattern="[0-2][0-9]:[0-5][0-9]" required></label>
+</section>
+</form>
+</div>
+{% endblock %}

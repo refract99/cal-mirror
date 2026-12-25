@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Overview{% endblock %}
+{% block foot %}
+<div class="hub" id="hub-box">{% include "hub_box.html" %}</div>
+{% endblock %}
+{% block main %}
+<header class="head">
+<div>
+<h1>Overview</h1>
+<div class="sub" id="subtitle" aria-live="polite">{{ v.subtitle }}</div>
+</div>
+<div class="row" id="actions">{% include "actions.html" %}</div>
+</header>
+<div class="stack" style="gap:24px" id="live" hx-get="/overview/live" hx-trigger="every 10s" hx-swap="innerHTML">
+{% include "live.html" %}
+</div>
+{% endblock %}

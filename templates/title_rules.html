@@ -1,0 +1,17 @@
+<fieldset id="title-rules">
+<input type="hidden" name="rules" value="1">
+<legend>Title rules</legend>
+{% for r in rules %}<div class="rule" role="group" aria-label="Title rule {{ loop.index }}">
+<label class="f">{{ loop.index }}. Title matches<input class="mono" type="text" name="rule_{{ loop.index0 }}_pattern" value="{{ r.pattern }}" placeholder="^N\s" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+<label class="f">Action<select name="rule_{{ loop.index0 }}_action">{% for a in ACTIONS %}<option value="{{ a.id }}"{% if a.id == r.action %} selected{% endif %}>{{ a.label }}</option>{% endfor %}</select></label>
+<label class="f value">Category<input type="text" name="rule_{{ loop.index0 }}_value" value="{{ r.value }}" maxlength="80"></label>
+<div class="row">
+<button class="btn small" type="button" aria-label="Move rule {{ loop.index }} up" hx-post="/sources/rules" hx-vals='{"do":"up","n":"{{ loop.index0 }}"}' hx-target="#title-rules" hx-swap="outerHTML"{% if loop.first %} disabled{% endif %}>↑</button>
+<button class="btn small" type="button" aria-label="Move rule {{ loop.index }} down" hx-post="/sources/rules" hx-vals='{"do":"down","n":"{{ loop.index0 }}"}' hx-target="#title-rules" hx-swap="outerHTML"{% if loop.last %} disabled{% endif %}>↓</button>
+<button class="btn small" type="button" aria-label="Delete rule {{ loop.index }}" hx-post="/sources/rules" hx-vals='{"do":"delete","n":"{{ loop.index0 }}"}' hx-target="#title-rules" hx-swap="outerHTML">Delete</button>
+</div>
+</div>
+{% endfor %}
+<div class="row"><button class="btn small" type="button" hx-post="/sources/rules" hx-vals='{"do":"add"}' hx-target="#title-rules" hx-swap="outerHTML">Add title rule</button></div>
+{% if !rules.is_empty() %}<div class="note">Patterns are regular expressions. ^ and $ stand for the start and end of the title, capitals count unless the pattern starts with (?i), and a space at the end counts. All matching rules apply; where two conflict, the higher one wins. Changes take effect when you save.</div>{% endif %}
+</fieldset>

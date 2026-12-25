@@ -1,0 +1,16 @@
+# See docs/install.md. Run from this directory.
+services:
+  cal-mirror:
+    image: ghcr.io/refract99/cal-mirror:0.3.0
+    # The owner of ./data and ./secrets: sign-ins are written back to ./secrets.
+    user: "${CM_UID:-1000}:${CM_GID:-1000}"
+    command: [/config/cal-mirror.yaml]
+    restart: unless-stopped
+    ports: ["127.0.0.1:8080:8080"]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    volumes:
+      - ./cal-mirror.yaml:/config/cal-mirror.yaml:ro
+      - ./data:/data
+      - ./secrets:/secrets

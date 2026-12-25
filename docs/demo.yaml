@@ -1,0 +1,9 @@
+# For looking at the console: seeded data, no polling, no mail. See the README.
+listen: 127.0.0.1:8080
+database_url: sqlite:///tmp/cm/demo.db
+timezone: America/Chicago
+admin: {password_hash_secret: dev/admin}
+secrets: {provider: file, namespace: dev, path: /tmp/cm/secrets}
+demo: true
+identities:
+  - {address: alex@home.example, smtp_secret: dev/smtp}

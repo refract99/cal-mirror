@@ -1,0 +1,17 @@
+# The bootstrap file. Every setting: docs/configuration.md
+listen: 0.0.0.0:8080
+database_url: sqlite:///data/cal-mirror.db
+timezone: America/New_York
+# The console's address in the browser, over https. Google and Microsoft return here after a sign-in.
+public_url: https://cal-mirror.example.com
+admin:
+  password_hash_secret: cal-mirror/admin
+secrets:
+  provider: kubernetes
+  namespace: cal-mirror
+# Your addresses. The first one sends warnings.
+identities:
+  - address: you@example.com
+    smtp_secret: cal-mirror/smtp-home
+  - address: you@work.example
+    smtp_secret: cal-mirror/smtp-work

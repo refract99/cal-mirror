@@ -1,0 +1,33 @@
+<section class="tiles" aria-label="Totals">
+<div class="tile"><span>Events on the hub</span><strong>{{ v.events }}</strong><span>{{ v.window }}</span></div>
+<div class="tile"><span>{{ v.hold_title }} holds on Google</span><strong>{{ v.holds }}</strong><span>{{ v.bookings }} booking{% if v.bookings != 1 %}s{% endif %} copied back</span></div>
+<div class="tile"><span>Invitations awaiting your reply</span><strong>{{ v.awaiting }}</strong><a href="/invitations">Review invitations</a></div>
+<div class="tile{% if v.alerts > 0 %} alert{% endif %}"><span>Needs attention</span><strong>{{ v.alerts }}</strong><span>{{ v.alert }}</span></div>
+</section>
+<section class="card">
+<div class="bar"><h2>Source health</h2><a href="/sources">Manage sources</a></div>
+<div class="scroll">
+<table class="t" style="min-width:720px">
+<thead><tr>
+<th scope="col" style="width:24%">Source</th><th scope="col" style="width:16%">Type</th><th scope="col" style="width:20%">Role</th><th scope="col" style="width:12%">Interval</th><th scope="col" style="width:13%">Last poll</th><th scope="col" style="width:15%">Status</th>
+</tr></thead>
+<tbody>
+{% for s in v.sources %}<tr><th scope="row">{{ s.name }}</th><td>{{ s.kind }}</td><td>{{ s.role }}</td><td class="mono">{{ s.interval }}</td><td class="mono">{{ s.last }}</td><td><span class="chip {{ s.chip.0 }}"{% if !s.detail.is_empty() %} title="{{ s.detail }}"{% endif %}>{{ s.chip.1 }}</span></td></tr>
+{% endfor %}</tbody>
+</table>
+</div>
+</section>
+<section class="card">
+<div class="bar"><h2>Recent activity</h2><div class="note">Today</div></div>
+<div class="scroll">
+<table class="t" style="min-width:720px">
+<thead><tr>
+<th scope="col" style="width:10%">Time</th><th scope="col" style="width:22%">Action</th><th scope="col" style="width:30%">Event</th><th scope="col" style="width:38%">Detail</th>
+</tr></thead>
+<tbody>
+{% for a in v.activity %}<tr><td class="mono">{{ a.0 }}</td><th scope="row">{{ a.1 }}</th><td>{{ a.2 }}</td><td>{{ a.3 }}</td></tr>
+{% else %}<tr><td class="none" colspan="4">Nothing yet today</td></tr>
+{% endfor %}</tbody>
+</table>
+</div>
+</section>

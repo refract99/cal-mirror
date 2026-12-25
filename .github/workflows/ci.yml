@@ -1,0 +1,57 @@
+name: ci
+on:
+  push: {branches: [main]}
+  pull_request:
+  workflow_call:
+permissions:
+  contents: read
+env:
+  CARGO_TERM_COLOR: always
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env: {POSTGRES_PASSWORD: x}
+        ports: ["5432:5432"]
+        options: --health-cmd pg_isready --health-interval 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup toolchain install stable --profile minimal -c rustfmt -c clippy && rustup default stable
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo fmt --check
+      - run: cargo clippy --all-targets --locked -- -D warnings
+      - run: cargo test --locked
+      - run: cargo test --locked --release --test process -- --nocapture
+      - name: The same tests on Postgres
+        run: cargo test --locked --test mirror --test meetings --test google_invitations --test scope --test titles --test calls --test customers --test web --test fixtures -- --test-threads 4
+        env: {TEST_POSTGRES: "postgres://postgres:x@localhost:5432"}
+      - name: Against a real Baïkal
+        run: |
+          docker run -d --name baikal -p 18800:80 ckulka/baikal:nginx
+          docker exec -i baikal bash < tests/baikal_setup.sh
+          cargo test --locked --test baikal
+        env: {TEST_BAIKAL: "http://127.0.0.1:18800/dav.php/calendars/owner/c1/|owner|pw"}
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo test --locked --test serve --no-run
+      - run: npm install && npx playwright install --with-deps chromium
+        working-directory: tests/e2e
+      - run: |
+          (cd ../.. && cargo test --locked --test serve -- --ignored) &
+          timeout 60 sh -c 'until curl -sf localhost:18090/healthz; do sleep 1; done'
+          npx playwright test
+        working-directory: tests/e2e
+  image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t cal-mirror:ci .
+      - run: docker run --rm cal-mirror:ci --help

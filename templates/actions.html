@@ -1,0 +1,2 @@
+<form method="post" action="/pause"><input type="hidden" name="csrf" value="{{ p.csrf }}"><button class="btn" type="submit">{% if v.paused %}Resume polling{% else %}Pause all polling{% endif %}</button></form>
+<form method="post" action="/compare"><input type="hidden" name="csrf" value="{{ p.csrf }}"><button class="btn main" type="submit"{% if v.paused || !v.comparing.is_empty() %} disabled{% endif %}>{% if v.comparing.is_empty() %}Run full comparison{% else %}{{ v.comparing }}{% endif %}</button></form>

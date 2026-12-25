@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% block title %}Sources{% endblock %}
+{% block main %}
+<header class="head">
+<div>
+<h1>Sources</h1>
+<div class="sub">Every calendar cal-mirror reads or writes. Each one polls on its own timer.</div>
+</div>
+<a class="btn main" href="/sources?new=1">Add source</a>
+</header>
+{% if !p.flash.is_empty() %}<div class="msg ok" role="status">● {{ p.flash }}</div>{% endif %}
+<div class="cols">
+<section class="card wide">
+<div class="scroll">
+<table class="t roomy" style="min-width:600px">
+<thead><tr>
+<th scope="col" style="width:24%">Source</th><th scope="col" style="width:22%">Type</th><th scope="col" style="width:24%">What it copies</th><th scope="col" style="width:13%">Interval</th><th scope="col" style="width:17%">Status</th>
+</tr></thead>
+<tbody>
+{% for s in list %}<tr class="pick{% if s.selected %} sel{% endif %}" data-href="/sources?sel={{ s.id }}"><th scope="row"><a href="/sources?sel={{ s.id }}"{% if s.selected %} aria-current="true"{% endif %}>{{ s.name }}</a>{% if !s.under.is_empty() %}<small>{{ s.under }}</small>{% endif %}</th><td>{{ s.kind }}</td><td>{{ s.copies }}</td><td class="mono">{{ s.interval }}</td><td><span class="chip {{ s.chip.0 }}"{% if !s.detail.is_empty() %} title="{{ s.detail }}"{% endif %}>{{ s.chip.1 }}</span></td></tr>
+{% else %}<tr><td class="none" colspan="5">No sources yet. Add your hub calendar first.</td></tr>
+{% endfor %}</tbody>
+</table>
+</div>
+</section>
+{% if let Some(e) = edit %}
+<section class="card slim pad" style="gap:16px" aria-label="{% if e.id.is_empty() %}Add source{% else %}Edit source{% endif %}">
+<div class="row" style="align-items:center;justify-content:space-between;flex-wrap:nowrap;gap:12px">
+<h2 style="font-size:17px">{{ e.title }}</h2>
+{% if !e.chip.1.is_empty() %}<span class="chip {{ e.chip.0 }}">{{ e.chip.1 }}</span>{% endif %}
+</div>
+{% if !e.error.is_empty() %}<div class="msg err" role="alert">✕ {{ e.error }}</div>{% endif %}
+{% if !e.detail.is_empty() %}<div class="msg warn">▲ {{ e.detail }}</div>{% endif %}
+{% if e.id.is_empty() && e.kind.is_empty() %}
+<form method="get" action="/sources" class="pad" style="padding:0">
+<input type="hidden" name="new" value="1">
+<label class="f">Type<select name="type" required>{% for k in kinds %}<option value="{{ k.0 }}">{{ k.1 }}</option>{% endfor %}</select></label>
+<div class="row"><button class="btn main" type="submit">Continue</button></div>
+</form>
+{% else %}
+<form method="post" action="/sources{% if !e.id.is_empty() %}/{{ e.id }}{% endif %}" id="source" class="pad" style="padding:0;gap:16px">
+<input type="hidden" name="csrf" value="{{ p.csrf }}">
+<label class="f">Name<input type="text" name="name" value="{{ e.name }}" maxlength="80" required></label>
+<label class="f">Type<select disabled>{% for k in kinds %}<option{% if k.0 == e.kind %} selected{% endif %}>{{ k.1 }}</option>{% endfor %}</select></label>
+<input type="hidden" name="type" value="{{ e.kind }}">
+{% if e.id.is_empty() %}<div class="note">{{ e.role_note }}</div>{% endif %}
+<label class="f">Credentials (name of the secret)<input type="text" name="secret_ref" value="{{ e.secret_ref }}" placeholder="{{ e.secret_hint }}" required autocomplete="off" spellcheck="false"></label>
+{% if e.oauth && !e.id.is_empty() %}
+{% if !e.choice.is_empty() %}
+<div class="note">Signed in as <b>{{ e.account }}</b></div>
+<label class="f">Calendar<select name="calendar">{% for c in e.choice %}<option value="{{ c.id }}"{% if c.id == e.chosen %} selected{% endif %}>{{ c.name }}{% if c.main %} (main){% endif %}{% if !c.write %} (read only){% endif %}</option>{% endfor %}</select></label>
+{% if !e.confirmed %}<div class="msg warn">▲ Nothing is read or written until you check the account and the calendar and press Save.</div>{% endif %}
+{% else if !e.list_error.is_empty() %}<div class="msg warn">▲ The account's calendars could not be read: {{ e.list_error }}</div>
+{% else if !e.account.is_empty() %}<div class="note">Signed in as <b>{{ e.account }}</b>{% if !e.calendar.is_empty() %} · calendar <b>{{ e.calendar }}</b>{% endif %}</div>
+{% else if !e.confirmed %}<div class="note">Sign in, then choose the calendar here.</div>
+{% endif %}
+{% endif %}
+{% if !e.hub %}
+<label class="f">Start from<input type="date" name="start_from" value="{{ e.start_from }}"></label>
+<div class="note">Nothing before this day is read from or written to this calendar. Empty: no limit.</div>
+{% endif %}
+{% if e.customer %}
+<div class="two">
+<label class="f">Poll every<input type="text" name="interval" value="{{ e.interval }}" required></label>
+<label class="f">Category on the hub<input type="text" name="category" value="{{ e.category }}" maxlength="80" required></label>
+</div>
+<fieldset>
+<legend>Copy to the hub</legend>
+<label class="opt"><input type="radio" name="copy_level" value="full"{% if e.copy_level == "full" %} checked{% endif %}><span><b>Full details</b>{% if e.copy_level == "full" %}<small>No guests or attachments</small>{% endif %}</span></label>
+<label class="opt"><input type="radio" name="copy_level" value="time_title"{% if e.copy_level == "time_title" %} checked{% endif %}><span><b>Time and title</b>{% if e.copy_level == "time_title" %}<small>No guests, notes or attachments</small>{% endif %}</span></label>
+<label class="opt"><input type="radio" name="copy_level" value="time_only"{% if e.copy_level == "time_only" %} checked{% endif %}><span><b>Time only</b>{% if e.copy_level == "time_only" %}<small>The source's name is the title</small>{% endif %}</span></label>
+<label class="opt calls"><input type="checkbox" name="include_call" value="1"{% if e.include_call %} checked{% endif %}><span>Include call information<small>Join link, phone numbers, meeting ID and passcode; nothing else from the notes</small></span></label>
+</fieldset>
+<label class="opt"><input type="checkbox" name="skip_declined" value="1"{% if e.skip_declined %} checked{% endif %}><span>Skip events I declined there</span></label>
+<label class="opt"><input type="checkbox" name="write_back" value="1"{% if e.write_back %} checked{% endif %}{% if !e.can_write %} disabled{% endif %}><span>Write my busy times back to this calendar<small>{% if e.can_write %}Off: cal-mirror never writes to a customer{% else %}Not possible for this type{% endif %}</small></span></label>
+{% let rules = &e.rules %}
+{% include "title_rules.html" %}
+{% if !e.id.is_empty() %}
+<div class="row"><button class="btn small" type="button" hx-post="/sources/{{ e.id }}/matches" hx-target="#matches" hx-disabled-elt="this">Show what the rules match</button></div>
+<div id="matches" aria-live="polite"{% if !e.rules.is_empty() %} hx-post="/sources/{{ e.id }}/matches" hx-trigger="load"{% endif %}></div>
+{% endif %}
+{% else %}
+<label class="f">Poll every<input type="text" name="interval" value="{{ e.interval }}" required></label>
+{% endif %}
+</form>
+<div class="row" style="padding-top:4px">
+<button class="btn main" type="submit" form="source">Save</button>
+{% if !e.id.is_empty() %}
+{% if e.oauth %}<form method="post" action="/sources/{{ e.id }}/signin"><input type="hidden" name="csrf" value="{{ p.csrf }}"><button class="btn" type="submit">Sign in</button></form>{% endif %}
+<button class="btn" type="button" hx-post="/sources/{{ e.id }}/test" hx-target="#result" hx-disabled-elt="this">Test connection</button>
+<form method="post" action="/sources/{{ e.id }}/pause"><input type="hidden" name="csrf" value="{{ p.csrf }}"><button class="btn" type="submit">{% if e.paused %}Resume{% else %}Pause{% endif %}</button></form>
+<button class="btn risk" type="button" hx-get="/sources/{{ e.id }}/remove" hx-target="#dialog"{% if !e.customer %} disabled title="The hub and the outside-tools calendar cannot be removed"{% endif %}>Remove</button>
+{% endif %}
+</div>
+<div id="result" aria-live="polite"></div>
+{% endif %}
+</section>
+{% endif %}
+</div>
+{% endblock %}
