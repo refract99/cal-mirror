@@ -44,7 +44,7 @@
 <label class="f">Type<select disabled>{% for k in kinds %}<option{% if k.0 == e.kind %} selected{% endif %}>{{ k.1 }}</option>{% endfor %}</select></label>
 <input type="hidden" name="type" value="{{ e.kind }}">
 {% if e.id.is_empty() %}<div class="note">{{ e.role_note }}</div>{% endif %}
-<label class="f">Credentials (name of the secret)<input type="text" name="secret_ref" value="{{ e.secret_ref }}" placeholder="{{ e.secret_hint }}" required autocomplete="off" spellcheck="false"></label>
+<label class="f">Credentials (secret)<input type="text" name="secret_ref" value="{{ e.secret_ref }}" placeholder="{{ e.secret_hint }}" required autocomplete="off" spellcheck="false"></label>
 {% if e.oauth && !e.id.is_empty() %}
 {% if !e.choice.is_empty() %}
 <div class="note">Signed in as <b>{{ e.account }}</b></div>

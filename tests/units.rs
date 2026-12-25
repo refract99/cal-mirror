@@ -248,7 +248,7 @@ fn start_day(seed: u64) {
         let list = |c: &Cal| c.occurrences(None, Some(far), 5000).0.into_iter().map(|o| (o.start, o.end)).collect::<Vec<_>>();
         let want: Vec<_> = list(&c).into_iter().filter(|o| o.1 > edge || o.0 >= edge).collect();
         let got = c.from_day(day);
-        let have = got.as_ref().map(&list).unwrap_or_default();
+        let have = got.as_ref().map(list).unwrap_or_default();
         assert_eq!(have, want, "seed {seed}, from {day}:\n{}\nbecame\n{}", c.to_ics(), got.map(|g| g.to_ics()).unwrap_or_default());
         // Asking again changes nothing, and it survives being written and read.
         if let Some(g) = c.from_day(day) {
