@@ -42,7 +42,7 @@ mkdir -p data secrets/cal-mirror && chmod 700 data secrets
 
    With rootless Podman use `CM_UID=0 CM_GID=0`: there, 0 inside the container is you.
 
-Open http://localhost:8080 and go on with [First steps](#first-steps). To use the console from other machines, put a reverse proxy with https in front and set `public_url` to its address. Browsers refuse the session cookie over plain http, except on `localhost`.
+Open `http://localhost:8080` and go on with [First steps](#first-steps). To use the console from other machines, put a reverse proxy with https in front and set `public_url` to its address. Browsers refuse the session cookie over plain http, except on `localhost`.
 
 ## Kubernetes
 

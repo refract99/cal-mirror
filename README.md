@@ -109,7 +109,7 @@ chmod 600 secrets/cal-mirror/*.yaml
 docker compose up -d
 ```
 
-Open http://localhost:8080 and sign in with the console password. To reach it from other machines, put a reverse proxy with https in front and set `public_url` to that address; browsers refuse the sign-in over plain `http` anywhere but on `localhost`.
+Open `http://localhost:8080` and sign in with the console password. To reach it from other machines, put a reverse proxy with https in front and set `public_url` to that address; browsers refuse the sign-in over plain `http` anywhere but on `localhost`.
 
 ### 5. Connect your calendars
 
