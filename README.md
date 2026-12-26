@@ -10,13 +10,13 @@ One calendar you host yourself, kept in step with every other calendar you have 
 
 cal-mirror began with one person's working week: several calendars for different parts of life, more in customers' Google and Microsoft accounts, and invitations arriving at several mail addresses. Each piece worked. Together they did not:
 
-- **Double bookings.** Booking pages and AI scheduling assistants often read a single calendar. Whatever is on the others looks like free time to them.
+- **Apps that see only one calendar.** Many tools connect to a single calendar, often just the default one. We ran into this with Boardy, Zoom and Fireflies ([one calendar per account](https://guide.fireflies.ai/articles/9554534786-how-fireflies-joins-and-records-your-meetings-faqs)). Whatever is on your other calendars does not exist for them: assistants offer times you do not have, and notetakers miss meetings.
 - **Privacy or availability, but not both.** Putting everything on the calendar those tools read fixes the double bookings, and shows them your private life and one customer's meetings to the next.
 - **Unreliable invitations.** Which calendar an invitation lands on, and which address the reply comes from, depends on the mail app you happened to open it in.
 - **Customer calendars stay where they are.** Their accounts belong to them, so you check each one separately and compare by hand.
-- **The full record sits with a provider.** We wanted it on a server of our own, with Google knowing only when we are busy.
+- **Your data is tied to one provider's rules.** From February 1, 2027, Google [requires outside AI agents](https://workspaceupdates.googleblog.com/2026/11/mcp-servers-cli-standardized-usage-tiers-now-available.html) to reach Workspace data, calendars included, through Google's own MCP servers or command-line tool. If your only complete calendar is there, Google decides which of your agents can work with it, and how. We wanted the full record on a server of our own, open to the tools we choose, with Google as one connection among several.
 
-**The idea:** keep one complete calendar on your own server, and let a small service do the rest. It tells the other calendars only that you are busy, brings back what is booked there, and handles invitations in one place. You use the calendar apps you already like.
+**The idea:** keep one complete calendar on your own server, and let a small service do the rest. It tells the other calendars only that you are busy, brings back what is booked there, and handles invitations in one place. You use the calendar apps you already like. Your own scripts and agents work with your calendar through [an API](docs/api.md) that you control. (cal-mirror itself still connects to Google through its Calendar API, under Google's terms.)
 
 ## Features
 
