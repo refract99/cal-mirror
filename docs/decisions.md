@@ -15,7 +15,7 @@ Cases where more than one behaviour would be reasonable, what cal-mirror does, a
 | Events marked "free" | No hold, decided for each occurrence | You marked them free |
 | All-day events | No hold unless "All-day events block time" is on | Most all-day events are birthdays and reminders |
 | Free series with several busy occurrences | Held as one event with extra dates. Microsoft 365 cannot store that, so there it is a failed write with a warning | One event has one hold |
-| Leftovers of the earlier mirrors on Google | Ignored, recognised by `cal_mirror_source` (`legacy_markers` in the bootstrap file) | They would be read as bookings |
+| Leftovers of another mirror on Google | Ignored, recognised by `cal_mirror_source` (`legacy_markers` in the bootstrap file) | They would be read as bookings |
 | Customer sign-in | Asks for read access only, unless write-back is on. After turning write-back on, sign in again | Least privilege |
 | Microsoft 365 holds | A repeat rule or extra dates that Graph cannot express are reported as a failed write, not approximated | A wrong hold is worse than a visible warning |
 | Google-owned invitations: first reading | An answer already given in Google is shown but writes no reply row. One already declined is not copied | It was not answered while cal-mirror was watching |

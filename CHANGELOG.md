@@ -6,7 +6,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/). Versions fol
 
 ## [0.3.0]
 
-First public release of the new cal-mirror, written in Rust. It replaces the Python program published as 0.1 and 0.2; see the README.
+First public release.
 
 - One CalDAV calendar as the hub, holds on Google, and bookings copied back with guests' answers and call information.
 - Customer calendars from Google, Microsoft 365 and feeds at three levels of detail, with title rules, a first day, and optional holds.
