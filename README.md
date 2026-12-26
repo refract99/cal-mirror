@@ -177,7 +177,7 @@ cargo run -- docs/demo.yaml      # http://localhost:8080
 
 Bug reports and ideas: [issues](https://github.com/refract99/cal-mirror/issues). Code: [CONTRIBUTING.md](CONTRIBUTING.md). Security problems: [SECURITY.md](SECURITY.md), not a public issue.
 
-<!-- Contact details to be added here. -->
+Maintainer: [refract99](https://github.com/refract99).
 
 ## License
 
