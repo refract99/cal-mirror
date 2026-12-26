@@ -44,6 +44,8 @@ cal-mirror began with one person's working week: several calendars for different
 - For Google or Microsoft calendars you create **your own app registration**.
 - It **does not read your mail**. Invitations that Google already shows on your calendar work by themselves. For others, a script or agent of yours hands the `.ics` attachment to the [API](docs/api.md).
 - It fixes **double bookings, not notetakers.** A hold has no call link, so a notetaker that reads Google still joins only the meetings booked there. Invite it to the others yourself.
+- It **keeps a copy of your events**, on your server only. The database holds the events it works with, your own in full, and a history: 90 days of activity, a year of replies. It is not encrypted by cal-mirror, so protect the disk and the backups. The project's authors receive nothing.
+- **Copying can spill information.** Whatever is copied to your calendar can be read by everyone and everything with access to it: your devices, people you share it with, backups, and agents with a token. Titles alone can give away a customer or a project, and call information includes passcodes. Choose "Time only" where that matters, and check that the calendar's owner allows copies. Writing your busy times back shows the other side when you are busy.
 - It polls. By default your own calendar is read every 20 seconds, Google every 45 seconds, and other calendars every 10 minutes.
 - It is young. Until 1.0, read the [changelog](CHANGELOG.md) before upgrading, and keep a [backup](docs/operations.md#backup-and-restore).
 
