@@ -1227,7 +1227,7 @@ impl Engine {
                     return Ok(Applied::Again);
                 }
                 let cal = cur.cal.clone().normalize();
-                if hub_fp(kind, &cal, &cal.category(), guest) == full && compare(&ev.origin, kind, &cal) == cmp {
+                if hub_fp(kind, &cal, &cal.category(), guest) == full && compare(&ev.origin, kind, &cal) == cmp && cur.cal.zones_cover() {
                     l.desired_fp = full;
                     l.remote_fp = cmp;
                     self.db.save_link(&l).await?;

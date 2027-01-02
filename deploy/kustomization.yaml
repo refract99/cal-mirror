@@ -12,4 +12,4 @@ configMapGenerator:
 images:
   - name: cal-mirror
     newName: ghcr.io/refract99/cal-mirror
-    newTag: 0.3.0
+    newTag: 0.3.1

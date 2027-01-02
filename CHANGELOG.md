@@ -4,6 +4,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/). Versions fol
 
 ## [Unreleased]
 
+## [0.3.1]
+
+- Fixed: events between January and the spring clock change could appear hours off in calendar apps (a 2:30 PM meeting in Chicago at 8:30 AM), because the time zone definition written with them began too late. Copies and invitations already on the hub are corrected at the first start.
+
 ## [0.3.0]
 
 First public release.
@@ -14,5 +18,6 @@ First public release.
 - Invitations, updates and cancellations for meetings organised on the hub.
 - Web console, agent API, alerts by mail, Prometheus metrics, and a nightly comparison that repairs differences.
 
-[Unreleased]: https://github.com/refract99/cal-mirror/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/refract99/cal-mirror/compare/v0.3.1...HEAD
+[0.3.1]: https://github.com/refract99/cal-mirror/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/refract99/cal-mirror/releases/tag/v0.3.0
