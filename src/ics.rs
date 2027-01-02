@@ -941,6 +941,16 @@ impl Cal {
         }
     }
 
+    /// Whether every embedded zone definition has begun by the earliest time that uses it. Where it
+    /// has not, apps that go by the definition find no offset and show the event in UTC.
+    pub fn zones_cover(&self) -> bool {
+        self.0.comps.iter().filter(|c| c.name == "VTIMEZONE").all(|z| {
+            let Some(begins) = z.comps.iter().filter_map(|c| parse_naive(c.get("DTSTART")?)).min() else { return true };
+            let uses = self.events().flat_map(|e| &e.props).filter(|p| p.param("TZID").is_some_and(|t| t == z.text("TZID")));
+            uses.flat_map(|p| p.val.split(',')).filter_map(parse_naive).all(|t| begins <= t)
+        })
+    }
+
     /// Text form, with a definition for every zone used.
     pub fn to_ics(&self) -> String {
         let mut c = self.0.clone();

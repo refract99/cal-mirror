@@ -126,7 +126,8 @@ fn fmt_offset(s: i32) -> String {
     format!("{}{:02}{:02}", if s < 0 { '-' } else { '+' }, a / 3600, a % 3600 / 60)
 }
 
-/// A VTIMEZONE for an IANA zone, valid from `year` on under the rules in force that year.
+/// A VTIMEZONE for an IANA zone, valid from `year` on under the rules in force that year. It begins
+/// with the changes of the year before: the time before the first change of `year` needs one too.
 pub fn definition(tz: Tz, year: i32) -> Comp {
     let mut def = Comp::new("VTIMEZONE");
     def.set("TZID", tz.name());
@@ -171,7 +172,9 @@ pub fn definition(tz: Tz, year: i32) -> Comp {
             Weekday::Sat => "SA",
             Weekday::Sun => "SU",
         };
-        c.set("DTSTART", &local.format("%Y%m%dT%H%M00").to_string());
+        let on = |n| NaiveDate::from_weekday_of_month_opt(year - 1, local.month(), local.weekday(), n);
+        let first = if nth < 0 { on(5).or(on(4)) } else { on(nth as u8) }.unwrap_or(local.date());
+        c.set("DTSTART", &first.and_time(local.time()).format("%Y%m%dT%H%M00").to_string());
         c.set("TZOFFSETFROM", &fmt_offset(from));
         c.set("TZOFFSETTO", &fmt_offset(to));
         c.set("RRULE", &format!("FREQ=YEARLY;BYMONTH={};BYDAY={nth}{wd}", local.month()));

@@ -267,3 +267,42 @@ fn a_series_can_start_on_the_night_the_clocks_go_back() {
     let list = |c: &Cal| c.occurrences(None, None, 99).0.into_iter().map(|o| o.start).collect::<Vec<_>>();
     assert_eq!(list(&got), list(&c)[43..]);
 }
+
+/// The offset an app finds that knows a zone only by the definition in the document: that of the
+/// last change before the event. Without one, apps fall back to UTC.
+fn offset_by_definition(doc: &Cal, tzid: &str, local: chrono::NaiveDateTime) -> Option<String> {
+    let def = doc.0.comps.iter().find(|c| c.name == "VTIMEZONE" && c.text("TZID") == tzid)?;
+    let mut last: Option<(chrono::NaiveDateTime, String)> = None;
+    for c in &def.comps {
+        let start = cal_mirror::ics::parse_naive(c.text("DTSTART")).unwrap();
+        let until = Some(local.and_utc());
+        let onsets = match c.get("RRULE") {
+            Some(r) => cal_mirror::ics::expand_rule(chrono_tz::Tz::UTC, start, false, r, None, until, 100).iter().map(|d| d.naive_utc()).collect(),
+            None => vec![start],
+        };
+        for o in onsets.into_iter().filter(|o| *o <= local) {
+            if last.as_ref().is_none_or(|(l, _)| o > *l) {
+                last = Some((o, c.text("TZOFFSETTO").to_string()));
+            }
+        }
+    }
+    last.map(|l| l.1)
+}
+
+#[test]
+fn a_zone_definition_covers_the_event_it_comes_with() {
+    use chrono::{Offset, TimeZone};
+    for zone in ["America/Chicago", "America/Los_Angeles", "Europe/Berlin", "Australia/Sydney", "Asia/Kolkata", "UTC"] {
+        let z: chrono_tz::Tz = zone.parse().unwrap();
+        for (y, m, d) in (2026..2029).flat_map(|y| (1..13).flat_map(move |m| [1, 15, 28].map(move |d| (y, m, d)))) {
+            let local = chrono::NaiveDate::from_ymd_opt(y, m, d).unwrap().and_hms_opt(14, 30, 0).unwrap();
+            let at = local.format("%Y%m%dT%H%M%S");
+            let text = ev(&format!("DTSTART;TZID={zone}:{at}\nDURATION:PT15M\n")).to_ics();
+            let doc = Cal::parse(&text).unwrap();
+            let o = z.from_local_datetime(&local).unwrap().offset().fix().local_minus_utc();
+            let want = format!("{}{:02}{:02}", if o < 0 { '-' } else { '+' }, o.abs() / 3600, o.abs() % 3600 / 60);
+            assert_eq!(offset_by_definition(&doc, zone, local), Some(want), "{zone} {at}");
+            assert!(doc.zones_cover(), "{zone} {at}");
+        }
+    }
+}

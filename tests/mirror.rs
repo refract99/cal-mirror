@@ -1,6 +1,7 @@
 //! Hub and outside-tools calendar: holds, bookings, restart and comparison.
 mod common;
 use cal_mirror::db::now;
+use cal_mirror::ics::Cal;
 use common::*;
 use serde_json::json;
 
@@ -434,4 +435,42 @@ async fn an_event_at_the_edges() {
     assert!(e.holds().len() >= 2);
     assert_eq!(e.e.db.state("hub").await.unwrap().status, "healthy");
     assert!(!e.holds().iter().any(|h| h["start"]["dateTime"].as_str().is_some_and(|s| chrono::DateTime::parse_from_rfc3339(s).unwrap().timestamp() < now())));
+}
+
+/// Versions up to 0.3.0 wrote zone definitions that began after events early in a year, and apps
+/// showed those in UTC. The upgrade writes such copies again, and only those.
+#[tokio::test]
+async fn copies_with_a_late_zone_definition_are_written_again() {
+    let e = Env::pair().await;
+    let year = chrono::Datelike::year(&chrono::Utc::now()) + 1;
+    for (id, title, month) in [("b1", "Call", 1), ("b2", "Lunch", 7)] {
+        let at =
+            |m: u32| json!({ "dateTime": format!("{year}-{month:02}-12T14:{m:02}:00-0{}:00", if month == 1 { 6 } else { 5 }), "timeZone": "America/Chicago" });
+        e.w.lock().unwrap().google.book(id, title, "2030-01-01T10:00", json!({ "start": at(30), "end": at(45) }));
+    }
+    e.hub_put("own.ics", &ics("own", "Own", 3, 10, ""));
+    assert_eq!(e.file(&invite("inv", "Invited", 5, 11, 0, ME), ME, "m1").await, "created");
+    e.poll().await;
+    let (name, _) = e.hub_find("Call").unwrap();
+    let key = format!("/dav/cal/{name}");
+    // As 0.3.0 wrote it. The etag stays: nobody changed anything since.
+    {
+        let mut w = e.w.lock().unwrap();
+        let doc = &mut w.dav.items.get_mut(&key).unwrap().1;
+        *doc = doc
+            .replace(&format!("DTSTART:{}03", year - 1), &format!("DTSTART:{year}03"))
+            .replace(&format!("DTSTART:{}11", year - 1), &format!("DTSTART:{year}11"));
+        assert!(!Cal::parse(doc).unwrap().zones_cover());
+    }
+    assert_eq!(e.compare().await, 0, "the comparison alone does not see it");
+    let (w, mails) = (e.writes(), e.smtp.count());
+    sqlx::raw_sql(include_str!("../migrations/0006_zone_definitions.sql")).execute(&e.e.db.pool).await.unwrap();
+    e.settle().await;
+    assert_eq!(e.writes(), w + 1, "one copy was wrong");
+    assert!(Cal::parse(&e.w.lock().unwrap().dav.items[&key].1).unwrap().zones_cover());
+    assert_eq!(e.smtp.count(), mails);
+    e.poll().await;
+    assert_eq!(e.compare().await, 0);
+    assert_eq!(e.writes(), w + 1);
+    assert!(!e.had("Edit reverted").await);
 }
