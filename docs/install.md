@@ -15,7 +15,7 @@ mkdir -p data secrets/cal-mirror && chmod 700 data secrets
 2. Choose the console's password. This reads it without showing it and stores its hash:
 
    ```sh
-   read -rs PW; HASH=$(printf %s "$PW" | docker run -i --rm ghcr.io/refract99/cal-mirror:0.3.1 hash-password); unset PW
+   read -rs PW; HASH=$(printf %s "$PW" | docker run -i --rm ghcr.io/refract99/cal-mirror:0.3.2 hash-password); unset PW
    printf "password_hash: '%s'\n" "$HASH" > secrets/cal-mirror/admin.yaml
    ```
 
@@ -52,7 +52,7 @@ Open `http://localhost:8080` and go on with [First steps](#first-steps). To use 
 kubectl apply -f deploy/namespace.yaml
 alias k='kubectl -n cal-mirror'
 
-read -rs PW; printf %s "$PW" | docker run -i --rm ghcr.io/refract99/cal-mirror:0.3.1 hash-password > hash; unset PW
+read -rs PW; printf %s "$PW" | docker run -i --rm ghcr.io/refract99/cal-mirror:0.3.2 hash-password > hash; unset PW
 k create secret generic admin --from-file=password_hash=hash; rm hash
 
 # One per identity, one per source. Values from files stay out of the shell history.
