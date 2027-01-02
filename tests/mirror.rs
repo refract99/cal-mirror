@@ -474,3 +474,13 @@ async fn copies_with_a_late_zone_definition_are_written_again() {
     assert_eq!(e.writes(), w + 1);
     assert!(!e.had("Edit reverted").await);
 }
+
+/// The container's file system is read-only and has no /tmp. SQLite then fails an upgrade with
+/// error 6410, unless it keeps temporary data in memory.
+#[tokio::test]
+async fn sqlite_needs_no_directory_for_temporary_files() {
+    let dir = tempfile::tempdir().unwrap();
+    let db = cal_mirror::db::Db::open(&format!("sqlite://{}/x.db", dir.path().display())).await.unwrap();
+    let store: i64 = sqlx::query_scalar("PRAGMA temp_store").fetch_one(&db.pool).await.unwrap();
+    assert_eq!(store, 2, "2 is MEMORY");
+}

@@ -214,7 +214,8 @@ impl Db {
         if sqlite {
             pool = pool.after_connect(|c: &mut AnyConnection, _| {
                 Box::pin(async move {
-                    for p in ["PRAGMA journal_mode = WAL", "PRAGMA synchronous = NORMAL", "PRAGMA busy_timeout = 10000"] {
+                    // Temporary data in memory: the container has no directory to write it to.
+                    for p in ["PRAGMA journal_mode = WAL", "PRAGMA synchronous = NORMAL", "PRAGMA busy_timeout = 10000", "PRAGMA temp_store = MEMORY"] {
                         sqlx::query(p).execute(&mut *c).await?;
                     }
                     Ok(())
